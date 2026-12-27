@@ -321,25 +321,6 @@ document.addEventListener("keydown",e=>{
    write(e.key);
  }
 });
- if(!READY||HALTED) return;
-
- if(e.key==="Backspace"){
-  INPUT=INPUT.slice(0,-1);
-  screen.innerHTML=screen.innerHTML.slice(0,-1);
- }
- else if(e.key==="Enter"){
-  writeln("");
-  const cmd=INPUT;
-  INPUT="";
-  exec(cmd);
-  writeln("");
-  prompt();
- }
- else if(e.key.length===1){
-  INPUT+=e.key;
-  write(e.key);
- }
-});
 
 /* ================= UTILS ================= */
 function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
